@@ -14,7 +14,7 @@ function Bubble()
 
         for(var j=0; j<array_size-i-1; j++){
 
-            div_update(div[j], div_size[j], "yellow");
+            div_update(divs[j], div_sizes[j], "yellow");
 
             if(div_sizes[j]>div_sizes[j+1]){
                 
