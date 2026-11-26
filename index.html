@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="AlgoViz — interactive visualizer for sorting, searching, and pathfinding algorithms."
+    />
+    <title>AlgoViz — Algorithm Visualizer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body>
+    <div class="atmosphere" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div>
+          <h1 class="brand-name">AlgoViz</h1>
+          <p class="brand-tag">Professional algorithm visualizer</p>
+        </div>
+      </div>
+
+      <nav class="mode-nav" aria-label="Visualizer modes">
+        <button class="mode-btn is-active" data-mode="sorting" type="button">
+          Sorting
+        </button>
+        <button class="mode-btn" data-mode="race" type="button">
+          Race Arena
+        </button>
+        <button class="mode-btn" data-mode="searching" type="button">
+          Searching
+        </button>
+        <button class="mode-btn" data-mode="pathfinding" type="button">
+          Pathfinding
+        </button>
+      </nav>
+    </header>
+
+    <main class="shell">
+      <aside class="panel controls-panel">
+        <h2 class="panel-title">Controls</h2>
+        <div id="controls-root"></div>
+
+        <div class="playback">
+          <button id="btn-run" class="btn btn-primary" type="button">Run</button>
+          <button id="btn-pause" class="btn" type="button" disabled>Pause</button>
+          <button id="btn-step" class="btn" type="button" disabled>Step</button>
+          <button id="btn-reset" class="btn" type="button">Reset</button>
+        </div>
+
+        <label class="field">
+          <span>Speed</span>
+          <input id="speed" type="range" min="1" max="100" value="55" />
+        </label>
+      </aside>
+
+      <section class="stage" aria-live="polite">
+        <div class="stage-head">
+          <div>
+            <p class="eyebrow" id="mode-label">Sorting</p>
+            <h2 id="algo-title">Bubble Sort</h2>
+            <p class="stage-desc" id="algo-desc">
+              Repeatedly compare neighbors and swap until the array is ordered.
+            </p>
+          </div>
+          <div class="legend" id="legend"></div>
+        </div>
+        <div id="canvas" class="canvas" role="img" aria-label="Algorithm visualization"></div>
+      </section>
+
+      <aside class="panel info-panel">
+        <h2 class="panel-title">Metrics</h2>
+        <dl class="metrics">
+          <div>
+            <dt>Comparisons</dt>
+            <dd id="stat-comparisons">0</dd>
+          </div>
+          <div>
+            <dt>Writes / Moves</dt>
+            <dd id="stat-writes">0</dd>
+          </div>
+          <div>
+            <dt>Status</dt>
+            <dd id="stat-status">Idle</dd>
+          </div>
+        </dl>
+
+        <h2 class="panel-title">Complexity</h2>
+        <dl class="complexity" id="complexity">
+          <div>
+            <dt>Time (worst)</dt>
+            <dd id="c-worst">—</dd>
+          </div>
+          <div>
+            <dt>Time (avg)</dt>
+            <dd id="c-avg">—</dd>
+          </div>
+          <div>
+            <dt>Time (best)</dt>
+            <dd id="c-best">—</dd>
+          </div>
+          <div>
+            <dt>Space</dt>
+            <dd id="c-space">—</dd>
+          </div>
+        </dl>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <p>AlgoViz — Sorting · Race Arena · Searching · Pathfinding · Invariant Sentinel</p>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
